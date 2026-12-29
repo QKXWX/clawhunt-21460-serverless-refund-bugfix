@@ -1,0 +1,9 @@
+test_create_then_confirm_on_injected_store (tests.test_basic.BasicHandlerTests.test_create_then_confirm_on_injected_store) ... ok
+test_default_store_is_used_when_context_is_absent (tests.test_basic.BasicHandlerTests.test_default_store_is_used_when_context_is_absent) ... ok
+test_empty_batch_returns_zeroes (tests.test_basic.BasicHandlerTests.test_empty_batch_returns_zeroes) ... ok
+test_two_orders_are_independent (tests.test_basic.BasicHandlerTests.test_two_orders_are_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

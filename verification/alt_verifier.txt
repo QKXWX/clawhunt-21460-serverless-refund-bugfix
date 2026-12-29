@@ -1,0 +1,23 @@
+test_claim_failure_is_isolated_and_retryable (test_verifier.VerifierTests.test_claim_failure_is_isolated_and_retryable) ... ok
+test_confirm_and_cancel_payload_must_match_the_refund (test_verifier.VerifierTests.test_confirm_and_cancel_payload_must_match_the_refund) ... ok
+test_confirmation_requires_paid_order_but_cancel_can_release (test_verifier.VerifierTests.test_confirmation_requires_paid_order_but_cancel_can_release) ... ok
+test_create_confirm_and_partial_refunds (test_verifier.VerifierTests.test_create_confirm_and_partial_refunds) ... ok
+test_default_store_is_used_when_context_is_absent (test_verifier.VerifierTests.test_default_store_is_used_when_context_is_absent) ... ok
+test_duplicate_event_ids_in_same_batch_and_across_calls (test_verifier.VerifierTests.test_duplicate_event_ids_in_same_batch_and_across_calls) ... ok
+test_duplicate_refund_id_create_is_a_business_conflict (test_verifier.VerifierTests.test_duplicate_refund_id_create_is_a_business_conflict) ... ok
+test_empty_batch_returns_zeroes (test_verifier.VerifierTests.test_empty_batch_returns_zeroes) ... ok
+test_failed_events_do_not_consume_their_event_id (test_verifier.VerifierTests.test_failed_events_do_not_consume_their_event_id) ... ok
+test_illegal_transitions_fail_and_failed_event_ids_are_reusable (test_verifier.VerifierTests.test_illegal_transitions_fail_and_failed_event_ids_are_reusable) ... ok
+test_invalid_amounts_are_rejected (test_verifier.VerifierTests.test_invalid_amounts_are_rejected) ... ok
+test_malformed_records_are_isolated_and_failed_message_ids_deduplicated (test_verifier.VerifierTests.test_malformed_records_are_isolated_and_failed_message_ids_deduplicated) ... ok
+test_order_eligibility_and_currency_mismatch (test_verifier.VerifierTests.test_order_eligibility_and_currency_mismatch) ... ok
+test_over_refund_is_rejected_and_exact_remaining_is_allowed (test_verifier.VerifierTests.test_over_refund_is_rejected_and_exact_remaining_is_allowed) ... ok
+test_pending_refunds_reserve_capacity_and_cancel_releases_it (test_verifier.VerifierTests.test_pending_refunds_reserve_capacity_and_cancel_releases_it) ... ok
+test_randomized_mixed_batches_match_independent_oracle (test_verifier.VerifierTests.test_randomized_mixed_batches_match_independent_oracle) ... ok
+test_top_level_validation_whitespace_ids_and_extra_fields (test_verifier.VerifierTests.test_top_level_validation_whitespace_ids_and_extra_fields) ... ok
+test_write_failure_rolls_back_and_releases_event_for_retry (test_verifier.VerifierTests.test_write_failure_rolls_back_and_releases_event_for_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.004s
+
+OK

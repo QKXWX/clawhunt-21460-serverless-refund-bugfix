@@ -1,0 +1,32 @@
+{
+  "Records": [
+    {
+      "messageId": "mix-msg-1",
+      "body": "{\"event_id\":\"mix-evt-1\",\"refund_id\":\"mix-rf-1\",\"order_id\":\"demo-order-1\",\"amount_cents\":1000,\"currency\":\"CNY\",\"action\":\"create\"}"
+    },
+    {
+      "messageId": "mix-msg-2",
+      "body": "{not-json"
+    },
+    {
+      "messageId": "mix-msg-3",
+      "body": "{\"event_id\":\"mix-evt-3\",\"refund_id\":\"mix-rf-3\",\"order_id\":\"demo-order-1\",\"amount_cents\":100,\"action\":\"create\"}"
+    },
+    {
+      "messageId": "mix-msg-4",
+      "body": "{\"event_id\":\"mix-evt-4\",\"refund_id\":\"mix-rf-4\",\"order_id\":\"demo-order-1\",\"amount_cents\":100,\"currency\":\"CNY\",\"action\":\"refund\"}"
+    },
+    {
+      "messageId": "mix-msg-5",
+      "body": "{\"event_id\":\"mix-evt-5\",\"refund_id\":\"mix-rf-5\",\"order_id\":\"demo-order-1\",\"amount_cents\":-5,\"currency\":\"CNY\",\"action\":\"create\"}"
+    },
+    {
+      "messageId": "mix-msg-6",
+      "body": "{\"event_id\":\"mix-evt-6\",\"refund_id\":\"mix-rf-6\",\"order_id\":\"demo-order-1\",\"amount_cents\":100,\"currency\":\"cny\",\"action\":\"create\"}"
+    },
+    {
+      "messageId": "mix-msg-7",
+      "body": "{\"event_id\":\"mix-evt-2\",\"refund_id\":\"mix-rf-1\",\"order_id\":\"demo-order-1\",\"amount_cents\":1000,\"currency\":\"CNY\",\"action\":\"confirm\"}"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+test_claim_failure_is_isolated_and_retryable (test_verifier.VerifierTests.test_claim_failure_is_isolated_and_retryable) ... FAIL
+test_confirm_and_cancel_payload_must_match_the_refund (test_verifier.VerifierTests.test_confirm_and_cancel_payload_must_match_the_refund) ... FAIL
+test_confirmation_requires_paid_order_but_cancel_can_release (test_verifier.VerifierTests.test_confirmation_requires_paid_order_but_cancel_can_release) ... FAIL
+test_create_confirm_and_partial_refunds (test_verifier.VerifierTests.test_create_confirm_and_partial_refunds) ... ok
+test_default_store_is_used_when_context_is_absent (test_verifier.VerifierTests.test_default_store_is_used_when_context_is_absent) ... FAIL
+test_duplicate_event_ids_in_same_batch_and_across_calls (test_verifier.VerifierTests.test_duplicate_event_ids_in_same_batch_and_across_calls) ... FAIL
+test_duplicate_refund_id_create_is_a_business_conflict (test_verifier.VerifierTests.test_duplicate_refund_id_create_is_a_business_conflict) ... FAIL
+test_empty_batch_returns_zeroes (test_verifier.VerifierTests.test_empty_batch_returns_zeroes) ... ok
+test_failed_events_do_not_consume_their_event_id (test_verifier.VerifierTests.test_failed_events_do_not_consume_their_event_id) ... ERROR
+test_illegal_transitions_fail_and_failed_event_ids_are_reusable (test_verifier.VerifierTests.test_illegal_transitions_fail_and_failed_event_ids_are_reusable) ... FAIL
+test_invalid_amounts_are_rejected (test_verifier.VerifierTests.test_invalid_amounts_are_rejected) ... ERROR
+test_malformed_records_are_isolated_and_failed_message_ids_deduplicated (test_verifier.VerifierTests.test_malformed_records_are_isolated_and_failed_message_ids_deduplicated) ... ERROR
+test_order_eligibility_and_currency_mismatch (test_verifier.VerifierTests.test_order_eligibility_and_currency_mismatch) ... FAIL
+test_over_refund_is_rejected_and_exact_remaining_is_allowed (test_verifier.VerifierTests.test_over_refund_is_rejected_and_exact_remaining_is_allowed) ... FAIL
+test_pending_refunds_reserve_capacity_and_cancel_releases_it (test_verifier.VerifierTests.test_pending_refunds_reserve_capacity_and_cancel_releases_it) ... FAIL
+test_randomized_mixed_batches_match_independent_oracle (test_verifier.VerifierTests.test_randomized_mixed_batches_match_independent_oracle) ... ERROR
+test_top_level_validation_whitespace_ids_and_extra_fields (test_verifier.VerifierTests.test_top_level_validation_whitespace_ids_and_extra_fields) ... ERROR
+test_write_failure_rolls_back_and_releases_event_for_retry (test_verifier.VerifierTests.test_write_failure_rolls_back_and_releases_event_for_retry) ... ERROR
+
+======================================================================
+ERROR: test_failed_events_do_not_consume_their_event_id (test_verifier.VerifierTests.test_failed_events_do_not_consume_their_event_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 555, in test_failed_events_do_not_consume_their_event_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\refunds\handler.py", line 35, in handler
+    currency = body["currency"]
+               ~~~~^^^^^^^^^^^^
+KeyError: 'currency'
+
+======================================================================
+ERROR: test_invalid_amounts_are_rejected (test_verifier.VerifierTests.test_invalid_amounts_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 438, in test_invalid_amounts_are_rejected
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\refunds\handler.py", line 52, in handler
+    store.set_order_refunded(order_id, order["refunded_cents"] + amount_cents)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'float' and 'str'
+
+======================================================================
+ERROR: test_malformed_records_are_isolated_and_failed_message_ids_deduplicated (test_verifier.VerifierTests.test_malformed_records_are_isolated_and_failed_message_ids_deduplicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 501, in test_malformed_records_are_isolated_and_failed_message_ids_deduplicated
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\refunds\handler.py", line 30, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_randomized_mixed_batches_match_independent_oracle (test_verifier.VerifierTests.test_randomized_mixed_batches_match_independent_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1035, in test_randomized_mixed_batches_match_independent_oracle
+    actual = handler({"Records": batch}, context_for(handler_store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\refunds\handler.py", line 68, in handler
+    raise ValueError(f"unsupported action: {action}")
+ValueError: unsupported action: cancel 
+
+======================================================================
+ERROR: test_top_level_validation_whitespace_ids_and_extra_fields (test_verifier.VerifierTests.test_top_level_validation_whitespace_ids_and_extra_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 825, in test_top_level_validation_whitespace_ids_and_extra_fields
+    handler("not-a-dict", context_for(store))
+  File "<repo>\workspace\refunds\handler.py", line 23, in handler
+    records = event.get("Records", [])
+              ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_write_failure_rolls_back_and_releases_event_for_retry (test_verifier.VerifierTests.test_write_failure_rolls_back_and_releases_event_for_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 737, in test_write_failure_rolls_back_and_releases_event_for_retry
+    result = handler({"Records": failing}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\refunds\handler.py", line 52, in handler
+    store.set_order_refunded(order_id, order["refunded_cents"] + amount_cents)
+  File "<repo>\verifier\test_verifier.py", line 133, in set_order_refunded
+    self._maybe_fail_write(order_id=order_id)
+  File "<repo>\verifier\test_verifier.py", line 116, in _maybe_fail_write
+    raise RuntimeError("simulated storage write failure")
+RuntimeError: simulated storage write failure
+
+======================================================================
+FAIL: test_claim_failure_is_isolated_and_retryable (test_verifier.VerifierTests.test_claim_failure_is_isolated_and_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 685, in test_claim_failure_is_isolated_and_retryable
+    self.assertEqual(
+AssertionError: {'processed': 3, 'duplicates': 0, 'failed': 0, 'refunds[507 chars]: []} != {'processed': 2, 'duplicates': 0, 'failed': 1, 'refunds[414 chars]2'}]}
+Diff is 1321 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_confirm_and_cancel_payload_must_match_the_refund (test_verifier.VerifierTests.test_confirm_and_cancel_payload_must_match_the_refund)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 601, in test_confirm_and_cancel_payload_must_match_the_refund
+    self.assertEqual(
+AssertionError: {'processed': 6, 'duplicates': 0, 'failed': 0, 'refunds[491 chars]: []} != {'processed': 0, 'duplicates': 0, 'failed': 6, 'refunds[194 chars]6'}]}
+Diff is 1429 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_confirmation_requires_paid_order_but_cancel_can_release (test_verifier.VerifierTests.test_confirmation_requires_paid_order_but_cancel_can_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 655, in test_confirmation_requires_paid_order_but_cancel_can_release
+    self.assertEqual(
+AssertionError: {'processed': 4, 'duplicates': 0, 'failed': 0, 'refunds[490 chars]: []} != {'processed': 2, 'duplicates': 0, 'failed': 2, 'refunds[540 chars]3'}]}
+Diff is 1164 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_default_store_is_used_when_context_is_absent (test_verifier.VerifierTests.test_default_store_is_used_when_context_is_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 810, in test_default_store_is_used_when_context_is_absent
+    self.assertEqual(
+AssertionError: {'processed': 2, 'duplicates': 0, 'failed': 0, 'refunds[360 chars]: []} != {'processed': 0, 'duplicates': 2, 'failed': 0, 'refunds[360 chars]: []}
+Diff is 1095 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_duplicate_event_ids_in_same_batch_and_across_calls (test_verifier.VerifierTests.test_duplicate_event_ids_in_same_batch_and_across_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 223, in test_duplicate_event_ids_in_same_batch_and_across_calls
+    self.assertEqual(
+AssertionError: {'processed': 4, 'duplicates': 0, 'failed': 0, 'refunds[398 chars]: []} != {'processed': 2, 'duplicates': 2, 'failed': 0, 'refunds[271 chars]: []}
+Diff is 1213 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_duplicate_refund_id_create_is_a_business_conflict (test_verifier.VerifierTests.test_duplicate_refund_id_create_is_a_business_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 409, in test_duplicate_refund_id_create_is_a_business_conflict
+    self.assertEqual(
+AssertionError: {'processed': 3, 'duplicates': 0, 'failed': 0, 'refunds[404 chars]: []} != {'processed': 1, 'duplicates': 0, 'failed': 2, 'refunds[333 chars]3'}]}
+Diff is 1289 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_illegal_transitions_fail_and_failed_event_ids_are_reusable (test_verifier.VerifierTests.test_illegal_transitions_fail_and_failed_event_ids_are_reusable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 272, in test_illegal_transitions_fail_and_failed_event_ids_are_reusable
+    self.assertEqual(
+AssertionError: {'processed': 4, 'duplicates': 0, 'failed': 0, 'refunds[395 chars]: []} != {'processed': 0, 'duplicates': 0, 'failed': 4, 'refunds[142 chars]8'}]}
+Diff is 1137 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_order_eligibility_and_currency_mismatch (test_verifier.VerifierTests.test_order_eligibility_and_currency_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 360, in test_order_eligibility_and_currency_mismatch
+    self.assertEqual(
+AssertionError: {'processed': 7, 'duplicates': 0, 'failed': 0, 'refunds[1385 chars]: []} != {'processed': 2, 'duplicates': 0, 'failed': 5, 'refunds[677 chars]t'}]}
+Diff is 3747 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_over_refund_is_rejected_and_exact_remaining_is_allowed (test_verifier.VerifierTests.test_over_refund_is_rejected_and_exact_remaining_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 325, in test_over_refund_is_rejected_and_exact_remaining_is_allowed
+    self.assertEqual(
+AssertionError: {'processed': 6, 'duplicates': 0, 'failed': 0, 'refunds[621 chars]: []} != {'processed': 4, 'duplicates': 0, 'failed': 2, 'refunds[441 chars]4'}]}
+Diff is 1720 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pending_refunds_reserve_capacity_and_cancel_releases_it (test_verifier.VerifierTests.test_pending_refunds_reserve_capacity_and_cancel_releases_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 204, in test_pending_refunds_reserve_capacity_and_cancel_releases_it
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 8, 'duplicates': 0, 'failed': 0, 'refunds[504 chars]: []} != {'processed': 6, 'duplicates': 0, 'failed': 2, 'refunds[554 chars]5'}]}
+Diff is 1473 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.011s
+
+FAILED (failures=10, errors=6)
